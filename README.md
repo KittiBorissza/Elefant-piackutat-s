@@ -1,22 +1,26 @@
 # Elefánt Piackép
 
-> **Local restaurant market intelligence in one place.**
+[Piackép megnyitása](https://kittiborissza.github.io/Elefant-piackutat-s/dist/) · [Adatimport](scripts/import_snapshot.py) · [Utolsó import adatai](dist/snapshot-meta.json)
 
-Statikus, magyar nyelvű éttermi piackutatási dashboard. A projekt célja, hogy a piaci megfigyeléseket strukturált, frissíthető és áttekinthető formában kezelje.
+Mennyibe kerül egy hasonló fogás más veszprémi éttermekben? A Piacképet az Elefánt étterem kínálatának és árazásának összehasonlításához készítettem. Az **Éttermek** nézetből indulva az **Ételek** és **Árak** nézetben lehet szűkíteni az összehasonlítást.
 
-**Market research · Dashboard · Snapshot-based data**
+Az árak a megfigyelés időpontját tükrözik. Összehasonlítás előtt ellenőrizd a dátumot, az adagméretet és azt, hogy az ár tartalmazza-e a köretet.
 
-A projekt nem élő Google Sheets-integráció: importált adatpillanatképekkel dolgozik. Az adatok hozzáférését és megosztását a jogosultságok szerint kell kezelni.
+## Adatok frissítése
 
-## Helyi indítás
+Az oldal a [dist](dist/) könyvtárba mentett pillanatképet olvassa. A Google-táblázat módosításai új import után jelennek meg. A frissítéshez exportáld a táblázatot XLSX formátumban, majd a repó gyökeréből futtasd az alábbiakat.
 
-A projekt gyökeréből: `python -m http.server 8000 --directory dist`, majd nyisd meg a `http://localhost:8000` címet.
+```sh
+python3 -m pip install openpyxl
+python3 scripts/import_snapshot.py export.xlsx
+git diff --stat -- dist
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
 
-A `dist/` a jelenlegi alkalmazáskódot és adatpillanatképeket tartalmazza. A Google Sheet nem frissül automatikusan. Az adatok és a hozzáférés belső kezelésére figyelni kell. A meglévő privát ChatGPT Site külön kiszolgálón fut; a GitHubra másolás önmagában nem kapcsolja át a hostingot vagy az automatikus telepítést.
+Csak előnézethez elég az utolsó parancs. A [helyi felületen](http://127.0.0.1:8000/) ellenőrizz néhány árat a forrásfájl alapján. Importhiba esetén előbb a táblázat szerkezetét javítsd.
 
-## Adatfrissítés
-
-A pillanatkép Google Sheetsből exportált XLSX-szel frissíthető: `python scripts/import_snapshot.py export.xlsx`. Szükséges a Python `openpyxl` csomag. A parancs ellenőrzi az adatfolyam szerkezetét és rekordjait; hibánál nem futtat frissítést. Az import ideje a `dist/snapshot-meta.json` fájlban van. A weboldal nem használ élő Sheets-kapcsolatot.
+**Adatkezelés.** Ez a repó és a Pages-oldal nyilvános. Az eredeti munkafüzetet, privát megjegyzéseket és hozzáférési adatokat tartsd a repón kívül. A publikált adatfájlok közvetlenül is letölthetők.
 
 ---
-Built by **[Kitti Borissza](https://kitti.borissza.com)** · [More projects](https://github.com/KittiBorissza)
+
+Kutatás és megvalósítás · [Kitti Borissza](https://kitti.borissza.com/)
