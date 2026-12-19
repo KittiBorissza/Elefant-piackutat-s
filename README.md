@@ -1,6 +1,12 @@
 # Elefánt Piackép
 
-Statikus, magyar nyelvű éttermi piackutatási dashboard.
+> **Local restaurant market intelligence in one place.**
+
+Statikus, magyar nyelvű éttermi piackutatási dashboard. A projekt célja, hogy a piaci megfigyeléseket strukturált, frissíthető és áttekinthető formában kezelje.
+
+**Market research · Dashboard · Snapshot-based data**
+
+A projekt nem élő Google Sheets-integráció: importált adatpillanatképekkel dolgozik. Az adatok hozzáférését és megosztását a jogosultságok szerint kell kezelni.
 
 ## Helyi indítás
 
@@ -11,3 +17,6 @@ A `dist/` a jelenlegi alkalmazáskódot és adatpillanatképeket tartalmazza. A 
 ## Adatfrissítés
 
 A pillanatkép Google Sheetsből exportált XLSX-szel frissíthető: `python scripts/import_snapshot.py export.xlsx`. Szükséges a Python `openpyxl` csomag. A parancs ellenőrzi az adatfolyam szerkezetét és rekordjait; hibánál nem futtat frissítést. Az import ideje a `dist/snapshot-meta.json` fájlban van. A weboldal nem használ élő Sheets-kapcsolatot.
+
+---
+Built by **[Kitti Borissza](https://kitti.borissza.com)** · [More projects](https://github.com/KittiBorissza)
