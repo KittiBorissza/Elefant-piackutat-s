@@ -6,6 +6,13 @@ Mennyibe kerül egy hasonló fogás más veszprémi éttermekben? A Piacképet a
 
 Az árak a megfigyelés időpontját tükrözik. Összehasonlítás előtt ellenőrizd a dátumot, az adagméretet és azt, hogy az ár tartalmazza-e a köretet.
 
+
+## Rövid esettanulmány
+
+- **Kiindulás:** A környék éttermi árait és kínálatát nehéz közvetlenül összehasonlítani, ha az információ különböző étlapokban és táblázatokban található.
+- **Megoldás:** Szűrhető piackutatási felületet készítettem az éttermek, fogások és árak áttekintésére, XLSX-importtal és dátumozott adatkivonattal.
+- **Miért így?** A döntés előtt összehasonlíthatóvá válnak a megfigyelések, miközben az eltérő adagméretet, köreteket és adatdátumot továbbra is figyelembe kell venni.
+
 ## Adatok frissítése
 
 Az oldal a [dist](dist/) könyvtárba mentett pillanatképet olvassa. A Google-táblázat módosításai új import után jelennek meg. A frissítéshez exportáld a táblázatot XLSX formátumban, majd a repó gyökeréből futtasd az alábbiakat.
